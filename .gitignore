@@ -159,4 +159,4 @@ cython_debug/
 #.idea/
 
 # Generated local Helm dependency packages
-.infrastructure/helm-chart/todoapp/charts/*.tgz
+helm-chart/todoapp/charts/*.tgz

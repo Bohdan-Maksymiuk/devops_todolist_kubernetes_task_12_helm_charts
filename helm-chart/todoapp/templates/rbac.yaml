@@ -1,14 +1,14 @@
 apiVersion: v1
 kind: ServiceAccount
 metadata:
-  name: {{ .Values.serviceAccount.name }}
-  namespace: {{ .Values.namespace }}
+  name: {{ include "todoapp.serviceAccountName" . }}
+  namespace: {{ include "todoapp.namespace" . }}
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
   name: {{ .Chart.Name }}-secrets-reader
-  namespace: {{ .Values.namespace }}
+  namespace: {{ include "todoapp.namespace" . }}
 rules:
   - apiGroups: [""]
     resources: [secrets]
@@ -19,11 +19,11 @@ apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
   name: {{ .Chart.Name }}-secrets-reader
-  namespace: {{ .Values.namespace }}
+  namespace: {{ include "todoapp.namespace" . }}
 subjects:
   - kind: ServiceAccount
-    name: {{ .Values.serviceAccount.name }}
-    namespace: {{ .Values.namespace }}
+    name: {{ include "todoapp.serviceAccountName" . }}
+    namespace: {{ include "todoapp.namespace" . }}
 roleRef:
   kind: Role
   name: {{ .Chart.Name }}-secrets-reader

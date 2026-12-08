@@ -16,7 +16,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: {{ .Chart.Name }}-data
-  namespace: {{ .Values.namespace }}
+  namespace: {{ include "todoapp.namespace" . }}
 spec:
   storageClassName: ""
   volumeName: {{ .Chart.Name }}-data

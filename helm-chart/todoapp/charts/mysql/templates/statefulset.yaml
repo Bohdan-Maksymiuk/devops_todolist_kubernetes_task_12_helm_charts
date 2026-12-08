@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: StatefulSet
 metadata:
   name: {{ .Chart.Name }}
-  namespace: {{ .Values.namespace }}
+  namespace: {{ include "mysql.namespace" . }}
 spec:
   replicas: {{ .Values.replicaCount }}
   serviceName: {{ .Chart.Name }}

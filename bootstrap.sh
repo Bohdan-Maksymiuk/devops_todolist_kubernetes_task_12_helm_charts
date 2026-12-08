@@ -4,7 +4,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
 
 CLUSTER_NAME="${CLUSTER_NAME:-todoapp-helm}"
 CONTEXT="kind-${CLUSTER_NAME}"
-CHART=.infrastructure/helm-chart/todoapp
+CHART=helm-chart/todoapp
 IMAGE_REPOSITORY="${IMAGE_REPOSITORY:-todoapp}"
 IMAGE_TAG="${IMAGE_TAG:-helm}"
 for tool in docker kind kubectl helm; do

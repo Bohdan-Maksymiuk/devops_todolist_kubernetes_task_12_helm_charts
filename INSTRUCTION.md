@@ -38,17 +38,24 @@ private overrides without committing them:
 Keep `secrets.DB_NAME`, `secrets.DB_USER`, and `secrets.DB_PASSWORD` consistent with
 `mysql.secrets.MYSQL_DATABASE`, `mysql.secrets.MYSQL_USER`, and
 `mysql.secrets.MYSQL_PASSWORD`. When changing `mysql.namespace`, also change
-`secrets.DB_HOST` to `mysql-0.mysql.<namespace>.svc.cluster.local`.
-`serviceAccount.name` must retain the `todoapp-` prefix. Namespace names default
-to the chart names and are configurable with `namespace` and `mysql.namespace`.
+`secrets.DB_HOST` to `mysql-0.mysql.<rendered-namespace>.svc.cluster.local`.
+Namespace and service-account names automatically receive their chart-name
+prefix unless the configured value is already prefixed (or equals the chart
+name). For example, `namespace=staging`, `mysql.namespace=staging`, and
+`serviceAccount.name=reader` render as `todoapp-staging`, `mysql-staging`, and
+`todoapp-reader`. Defaults keep the namespaces `todoapp` and `mysql`.
 The chart owns its namespaces; install it only into dedicated namespaces.
+
+The canonical charts live in `helm-chart/todoapp`. The
+`.infrastructure/helm-chart` symlink preserves compatibility with the existing
+upstream validation workflow, which still reads the old location.
 
 ## Check templates and configuration
 
 ```sh
-helm lint .infrastructure/helm-chart/todoapp --strict
-helm lint .infrastructure/helm-chart/todoapp/charts/mysql --strict
-helm template todoapp .infrastructure/helm-chart/todoapp
+helm lint helm-chart/todoapp --strict
+helm lint helm-chart/todoapp/charts/mysql --strict
+helm template todoapp helm-chart/todoapp
 bash -n bootstrap.sh
 ```
 
