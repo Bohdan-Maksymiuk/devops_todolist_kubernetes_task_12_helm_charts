@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Chart.Name }}-config
+  namespace: {{ .Values.namespace }}
+data:
+  PYTHONUNBUFFERED: "1"
+  migrate.py: |
+    import os
+    import time
+    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "todolist.settings")
+    import django
+    django.setup()
+    from django.db import connection
+    from django.core.management import call_command
+    # Serialize migrations when multiple replicas start together.
+    for attempt in range(60):
+        try:
+            connection.ensure_connection()
+            break
+        except Exception:
+            if attempt == 59:
+                raise
+            time.sleep(2)
+    with connection.cursor() as cursor:
+        cursor.execute("SELECT GET_LOCK('todoapp_migrations', 120)")
+        if cursor.fetchone()[0] != 1:
+            raise RuntimeError("Could not acquire migration lock")
+        try:
+            call_command("migrate", interactive=False)
+        finally:
+            cursor.execute("SELECT RELEASE_LOCK('todoapp_migrations')")

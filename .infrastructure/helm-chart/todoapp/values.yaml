@@ -1,0 +1,45 @@
+namespace: todoapp
+replicaCount: 2
+image:
+  repository: todoapp
+  tag: helm
+  pullPolicy: IfNotPresent
+# Local development credentials only. Override these together with mysql.secrets.
+secrets:
+  SECRET_KEY: local-kind-development-key
+  DB_NAME: app_db
+  DB_USER: app_user
+  DB_PASSWORD: local-app-password
+  DB_HOST: mysql-0.mysql.mysql.svc.cluster.local
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+rollingUpdate:
+  maxSurge: 1
+  maxUnavailable: 0
+nodeAffinity:
+  key: app
+  values:
+    - todoapp
+autoscaling:
+  minReplicas: 2
+  maxReplicas: 5
+  cpuAverageUtilization: 70
+  memoryAverageUtilization: 80
+persistence:
+  capacity: 1Gi
+  size: 1Gi
+  hostPath: /data/todoapp-helm
+serviceAccount:
+  name: todoapp-secrets-reader
+service:
+  port: 80
+  nodePort: 30007
+ingress:
+  className: nginx
+mysql:
+  namespace: mysql
