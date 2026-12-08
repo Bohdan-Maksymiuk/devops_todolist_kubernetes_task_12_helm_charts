@@ -23,7 +23,8 @@ prints node labels and taints, and taints MySQL nodes with
 loads the image into kind, installs metrics-server and ingress-nginx, builds the
 local MySQL chart dependency, and installs/upgrades the `todoapp` Helm release.
 It waits for readiness and saves the actual output of
-`kubectl get all,cm,secret,ing -A` to `output.log`. Existing clusters are not used.
+`kubectl get all,cm,secret,ing -A` to `output.log`. The named
+`kind-todoapp-helm` cluster may be reused; other existing clusters are not used.
 The application is available at <http://localhost:8080> through ingress, or
 <http://localhost:30017> through the NodePort.
 

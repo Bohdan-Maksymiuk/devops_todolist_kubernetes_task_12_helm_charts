@@ -1,6 +1,9 @@
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
+  labels:
+    app.kubernetes.io/instance: {{ .Release.Name | quote }}
+    app.kubernetes.io/name: {{ .Chart.Name | quote }}
   name: {{ .Chart.Name }}
   namespace: {{ include "todoapp.namespace" . }}
 spec:
