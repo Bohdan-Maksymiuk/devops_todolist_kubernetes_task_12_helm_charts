@@ -1,5 +1,4 @@
 namespace: todoapp
-replicaCount: 2
 image:
   repository: todoapp
   tag: helm

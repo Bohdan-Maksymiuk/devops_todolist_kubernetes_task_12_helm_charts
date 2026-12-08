@@ -16,9 +16,10 @@ From the repository root:
 ./bootstrap.sh
 ```
 
-This creates `kind-todoapp-helm` from `cluster.yml` unless it already exists,
+This creates `kind-todoapp-helm` from `cluster.yml` unless it already exists
+(and resumes its Docker containers if they were stopped),
 prints node labels and taints, and taints MySQL nodes with
-`app=mysql:NoSchedule`. It builds the application from `src` using Python 3.11,
+`app=mysql:NoSchedule`. It builds the application from `src` using Python 3.11 slim,
 loads the image into kind, installs metrics-server and ingress-nginx, builds the
 local MySQL chart dependency, and installs/upgrades the `todoapp` Helm release.
 It waits for readiness and saves the actual output of
